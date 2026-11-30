@@ -179,9 +179,9 @@ Jste v roli projektanta automatizačních systémů. Zákazník požaduje navrhn
 
 | Pozice | Typ modulu / komponenta                     | Přesné typové označení Teco           | Objednací číslo (Part No.) | Pokryté vstupy a výstupy (DI / DO / AI / PWM / relé) |
 | :----- | :------------------------------------------ | :------------------------------------ | :------------------------- | :--------------------------------------------------- |
-| **1**  | Spínaný napájecí zdroj 24 V DC na DIN lištu | *(např. PS2-60/27)*             | 	                 | Napájení centrály a senzorů 24 V DC                  |
+| **1**  | Spínaný napájecí zdroj 24 V DC na DIN lištu | PS2-100/24*(např. PS2-60/27)*             | 	                 | Napájení centrály a senzorů 24 V DC                  |
 | **2**  | Centrální jednotka (CPU)                    |  CP-2007 *(např. CP-2007 nebo CP-2005)*  |          TXN 120 07.11NDNN            | 12xDI/AI 2xPMW 11xrelé                                                 |
-| **3**  | Rozšiřující modul 1 (sběrnice TCL2)         | IB-1301(např. IB-1301)*               |  TXN 113 01                | 12× digitální vstup (DI 24 V DC)                                              |
+| **3**  | Rozšiřující modul 1 (sběrnice TCL2)         | 2xIB-1301(např. IB-1301)*               |  TXN 113 01                | 12× digitální vstup (DI 24 V DC)                                              |
 | **4**  | Rozšiřující modul 2 (sběrnice TCL2)         | OS-1401 (např. OS-1401)*               |  TXN 114 01                     |     12× tranzistorový (polovodičový) výstup 24 V DC / 0,5 A (vhodné pro PWM i standardní spínání DO)                                          |
 | **5**  | Případný další submodul / zakončení         | IT-1602. KB-0290. *(např. zakončovací člen TCL2)* |                 TXN 102 90      | 4× analogový vstup (AI) pro odporová čidla (Pt100 / Pt1000). Zakončovací člen sběrnice TCL2 (terminátor 120 $\Omega$ na konci poslední pozice).                                               |
 
@@ -197,13 +197,13 @@ Jste v roli projektanta automatizačních systémů. Zákazník požaduje navrhn
 
 3. **Proudová bilance a dimenzování napájecího zdroje 24 V DC:**
    - Vypočtěte proudovou spotřebu sestavy na hladině 24 V DC:
-     - Vlastní příkon CPU a rozšiřujících modulů (dle datasheetů Teco):  
-     - Odběr napájených snímačů DI (23 snímačů × cca 10 mA): 
-     - Odběr zátěží na tranzistorových výstupech se soudobostí $k_s = 0{,}7$: 
-     - **Celkový špičkový proud:** 
+     - Vlastní příkon CPU a rozšiřujících modulů (dle datasheetů Teco): 0,67 A 
+     - Odběr napájených snímačů DI (23 snímačů × cca 10 mA): 0,23 A
+     - Odběr zátěží na tranzistorových výstupech se soudobostí $k_s = 0{,}7$: 2,10 A
+     - **Celkový špičkový proud:** 3 A
      - Jaký napájecí zdroj 24 V DC z nabídky Teco / Mean Well zvolíte (včetně doporučené rezervy 25 %)?
-       - *Zvolený zdroj a jmenovitý proud:* 
-    - Navrhněte alternativu tohoto zdroje od jiného výrobce: 
+       - *Zvolený zdroj a jmenovitý proud:* PS2-100/24 4,2 A
+    - Navrhněte alternativu tohoto zdroje od jiného výrobce: Phoenix Contact STEP-PS/ 1AC/24DC/4.2
 
 > **Kritéria hodnocení úlohy 3 (bodování na známky):**
 > - :bangbang: **Správnost technického výběru a kompatibilita systému Teco (40 %):** Všechny zvolené moduly existují v portfoliu Teco a.s., jsou vzájemně kompatibilní (sběrnice TCL2/CIB) a plně pokrývají zadané signály včetně specifických požadavků (odporové měření PT100/Pt1000, 4–20 mA a rychlé výstupy PWM).
