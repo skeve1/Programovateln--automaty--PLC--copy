@@ -264,26 +264,27 @@ Jste v roli servisního inženýra na lince řízené automatem **Tecomat Foxtro
    - Zapojte napájení PLC (než zapojíte 230 V AC zapojení proměřte).
    - Popište přesný a bezpečný metodický postup (kam připojíte měřicí hroty, jaký rozsah a veličinu na multimetru nastavíte; alespoň některé varianty bezpečně nasimulovat na PLC a zdroji, nejspíš budete potřebovat navázat komunikaci s programovacím prostředím, založit program a HW konfiguraci, abyste mohli ovládat výstupy a číst vstupy):
      - **A. Detekce tvrdého zkratu mezi svorkami +24 V DC a 0 V (GND) před zapnutím jističe:**
-       - *Postup:* `...` *(pozor: zařízení musí být zcela bez napětí, měření impedance/kontinuity)*
+       - *Postup:* Nejdřív bych vzal multimetr a dal do + a 0 a tim bych zjistil jestli tam je napeti potom bych přepl na ohmetr tak dal taky do + a 0 a jestli tam bude skoro 0 odpor potom znamena že tam nejspiš zkrat *(pozor: zařízení musí být zcela bez napětí, měření impedance/kontinuity)*
      - **B. Ověření spečených kontaktů výstupního relé DO při vypnutém napájení řízení:**
-       - *Postup:* `...`
+       - *Postup:* Postup podobny zase zmeříme napeti a pote dale ohmetr a když zmeřime nulovy bez zapnuteho rele tak je nejspiš spečeny kontakt jestli ol(nekonečny odpor) pravdepodobně funguje spravně
      - **C. Diagnostika napájecího zdroje a napájení PLC (ověření správného napětí 24 V DC):**
-	   - *Postup:* `...` *(zařízení pod napětím, měření stejnosměrného napětí – hroty na svorkách zdroje / PLC napájení +24 V a 0 V, vhodný rozsah DC napětí, kontrola ripple/stability)*
+	   - *Postup:* Zařízení zapnu a multimetr nastavím na měření stejnosměrného napětí (V DC), například na rozsah 60 V DC nebo nejbližší vyšší dostupný rozsah. Černý měřicí hrot připojím do COM a červený do V. Hroty přiložím paralelně na výstupní svorky zdroje +24 V a 0 V. Stejným způsobem následně ověřím napětí přímo na napájecích svorkách PLC. Naměřená hodnota by měla být přibližně 24 V DC a měla by odpovídat toleranci uvedené v technickém listu zdroje a PLC.Dále zkontroluji stabilitu napětí při zatížení a případné kolísání nebo pokles napětí *(zařízení pod napětím, měření stejnosměrného napětí – hroty na svorkách zdroje / PLC napájení +24 V a 0 V, vhodný rozsah DC napětí, kontrola ripple/stability)*
 	- **D. Diagnostika vstupů a výstupů PLC (ověření napětí / kontinuity na DI/DO):**
-       - *Postup:* `...` *(podle typu – měření napětí na aktivovaném vstupu/výstupu nebo kontinuity/impedance při vypnutém napájení, hroty na příslušných svorkách I/O a referenční GND)*
+       - *Postup:* Nejprve zjistím typ vstupů a výstupů PLC podle technického listu. Při kontrole aktivního digitálního vstupu nastavím multimetr na měření stejnosměrného napětí (V DC). Černý hrot připojím na referenční GND a červený na příslušnou svorku vstupu DI. Při aktivaci vstupu by se měla objevit odpovídající napěťová úroveň, například přibližně 24 V DC u běžného 24V PNP zapojení. U digitálního výstupu DO obdobně změřím napětí mezi výstupní svorkou a odpovídající referenční svorkou podle typu výstupu (PNP, NPN nebo reléový). Při aktivaci výstupu ověřím, zda se na něm objeví očekávané napětí. Při vypnutém a bezpečně odpojeném napájení lze navíc ověřit kontinuitu vodičů a kontaktů pomocí měření odporu. *(podle typu – měření napětí na aktivovaném vstupu/výstupu nebo kontinuity/impedance při vypnutém napájení, hroty na příslušných svorkách I/O a referenční GND)*
     - **E. Měření napětí 230 V AC pomocí DC rozsahu (!!! Tento úkol provádějte pouze s vyučujícím !!!):**
-	   - *Postup:* `...` *(zařízení pod napětím, multimetr nastaven na rozsah **1000 V DC**, hroty bezpečně připojeny na fázový a nulový vodič / L–N. Multimetr měří střední hodnotu, proto ukáže přibližně **0 V**.)*
-	   - *Jaké riziko z toho vyplývá při následné práci na zařízení:* `...`
+	   - *Postup:* Pokud by bylo měřeno střídavé napětí 230 V AC při nastavení multimetru na stejnosměrný rozsah (V DC), multimetr by zpravidla zobrazil hodnotu blízkou 0 V, případně malou nestabilní hodnotu. Důvodem je, že multimetr nastavený na DC měří stejnosměrnou složku napětí, nikoliv jeho střídavou efektivní hodnotu. Měření síťového napětí 230 V AC smí provádět pouze osoba s odpovídající odbornou způsobilostí a pod dohledem vyučujícího. Vyžaduje správně zvolený měřicí přístroj, jeho rozsah a bezpečnostní kategorii. Nikdy se nesmí používat DC rozsah pro ověřování bezpečnosti síťového napětí. *(zařízení pod napětím, multimetr nastaven na rozsah **1000 V DC**, hroty bezpečně připojeny na fázový a nulový vodič / L–N. Multimetr měří střední hodnotu, proto ukáže přibližně **0 V**.)*
+	   - *Jaké riziko z toho vyplývá při následné práci na zařízení:* Pokud multimetr při měření na DC rozsahu ukáže hodnotu blízkou 0 V, může dojít k mylnému závěru, že zařízení není pod napětím. Ve skutečnosti na něm může být stále přítomno nebezpečné střídavé napětí 230 V AC. Hrozí úraz elektrickým proudem, popálení nebo poškození zařízení. Proto je nutné před prací vždy ověřit nepřítomnost napětí vhodným a správně nastaveným měřicím přístrojem
+
 
 3. **Diagnostika v programovacím prostředí Teco Mosaic:**
    - K jakému diagnostickému účelu slouží níže uvedené nástroje prostředí Mosaic a jaká jsou jejich bezpečnostní rizika:
      - **Nástroj Watch / Sledování proměnných (Inspektor):**
-       - *Účel:* `...`
+       - *Účel:* Watch je jako kontrolní okno, ve kterém vidíme, co se právě děje uvnitř PLC, aniž bychom museli zasahovat do programu, Bezpečnostní riziko:Samotné sledování je bezpečné, protože hodnoty pouze zobrazujeme a neměníme. Musíme si ale dát pozor, abychom omylem nezměnili nějakou hodnotu
      - **Funkce Force (Vnucení hodnoty vstupu / výstupu):**
-       - *Co přesně funkce provede:* `...`
-       - :warning: **Provozní a bezpečnostní riziko funkce Force:** Proč je použití funkce Force během ostrého provozu s přítomností lidské obsluhy zakázáno? `...`
+       - *Co přesně funkce provede:* Force znamená, že PLC donutíme použít hodnotu, kterou jsme sami nastavili, místo běžné hodnoty.
+       - :warning: **Provozní a bezpečnostní riziko funkce Force:** Proč je použití funkce Force během ostrého provozu s přítomností lidské obsluhy zakázáno? Můžeme omylem spustit něco, co se normálně spustit nemá, a někoho tím ohrozit.
      - **Systémový diagnostický log (Chybový protokol PLC v Mosaicu):**
-       - *Jaké informace v něm technik vyčte:* `...` *(např. restart CPU, výpadek sběrnice TCL2, chyba dělení nulou)*
+       - *Jaké informace v něm technik vyčte:* Je to jako historie chyb v počítači. PLC si zapisuje, co se pokazilo, a technik se pak může podívat, proč zařízení přestalo fungovat *(např. restart CPU, výpadek sběrnice TCL2, chyba dělení nulou)*
 
 > **Kritéria hodnocení úlohy 4 (bodování na známky):**
 > - :bangbang: **Odborná správnost interpretace stavů a hlášení PLC (30 %):** Bezchybné vysvětlení indikace LED (RUN, HALT, ERR) a práce s diagnostickým hlášením v prostředí Mosaic.
